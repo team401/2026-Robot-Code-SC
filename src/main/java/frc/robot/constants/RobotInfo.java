@@ -1,9 +1,11 @@
 package frc.robot.constants;
 
-import static edu.wpi.first.units.Units.Hertz;
-import static edu.wpi.first.units.Units.KilogramSquareMeters;
-import static edu.wpi.first.units.Units.Kilograms;
-import static edu.wpi.first.units.Units.Seconds;
+import static org.wpilib.units.Units.Hertz;
+import static org.wpilib.units.Units.KilogramSquareMeters;
+import static org.wpilib.units.Units.Kilograms;
+import static org.wpilib.units.Units.Seconds;
+
+import org.wpilib.hardware.bus.CANPort;
 
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.configs.CANdiConfiguration;
@@ -16,13 +18,13 @@ import coppercore.parameter_tools.json.annotations.AfterJsonLoad;
 import coppercore.parameter_tools.json.annotations.JSONExclude;
 import coppercore.wpilib_interface.subsystems.dio_switch.DigitalInputIOCANdi.CANdiSignal;
 import coppercore.wpilib_interface.subsystems.motors.talonfx.MotorIOTalonFX.SignalRefreshRates;
-import edu.wpi.first.math.geometry.Rotation3d;
-import edu.wpi.first.math.geometry.Transform2d;
-import edu.wpi.first.math.geometry.Transform3d;
-import edu.wpi.first.math.util.Units;
-import edu.wpi.first.units.measure.Mass;
-import edu.wpi.first.units.measure.MomentOfInertia;
-import edu.wpi.first.units.measure.Time;
+import org.wpilib.math.geometry.Rotation3d;
+import org.wpilib.math.geometry.Transform2d;
+import org.wpilib.math.geometry.Transform3d;
+import org.wpilib.math.util.Units;
+import org.wpilib.units.measure.Mass;
+import org.wpilib.units.measure.MomentOfInertia;
+import org.wpilib.units.measure.Time;
 
 public class RobotInfo {
 
@@ -30,8 +32,6 @@ public class RobotInfo {
 
   // Private here, everyone else should use the CANBus object below
   private String canivoreBusName = "canivore";
-
-  private String logFilePath = "./logs/robot_log.hoot";
 
   public Mass robotMass = Kilograms.of(74.088);
   public MomentOfInertia robotMOI = KilogramSquareMeters.of(6.883);
@@ -50,7 +50,7 @@ public class RobotInfo {
   public final Transform3d robotToShooter =
       new Transform3d(
           Units.inchesToMeters(4.175),
-          Units.inchesToMeters(-2.088),
+          Units.inchesToMeters(-2.088), // hi
           Units.inchesToMeters(17.0),
           new Rotation3d());
 
@@ -91,7 +91,7 @@ public class RobotInfo {
 
   @AfterJsonLoad
   public void loadFieldsFromJSON() {
-    CANBus = new CANBus(canivoreBusName, logFilePath);
+    CANBus = new CANBus(canivoreBusName);    
     ODOMETRY_FREQUENCY = CANBus.isNetworkFD() ? 250.0 : 100.0;
 
     batteryVoltageAlert =
