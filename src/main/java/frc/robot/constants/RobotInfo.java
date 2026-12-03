@@ -5,6 +5,8 @@ import static org.wpilib.units.Units.KilogramSquareMeters;
 import static org.wpilib.units.Units.Kilograms;
 import static org.wpilib.units.Units.Seconds;
 
+import org.wpilib.hardware.bus.CANPort;
+
 import com.ctre.phoenix6.CANBus;
 import com.ctre.phoenix6.configs.CANdiConfiguration;
 import com.ctre.phoenix6.configs.DigitalInputsConfigs;
@@ -48,7 +50,7 @@ public class RobotInfo {
   public final Transform3d robotToShooter =
       new Transform3d(
           Units.inchesToMeters(4.175),
-          Units.inchesToMeters(-2.088),
+          Units.inchesToMeters(-2.088), // hi
           Units.inchesToMeters(17.0),
           new Rotation3d());
 
@@ -89,7 +91,7 @@ public class RobotInfo {
 
   @AfterJsonLoad
   public void loadFieldsFromJSON() {
-    CANBus = new CANBus(canivoreBusName);
+    CANBus = new CANBus(canivoreBusName);    
     ODOMETRY_FREQUENCY = CANBus.isNetworkFD() ? 250.0 : 100.0;
 
     batteryVoltageAlert =
